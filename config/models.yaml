@@ -1,0 +1,33 @@
+# Modelos de geração. Todos usam SD 1.5 como base (cabe em CPU/iGPU e em 4 GB de VRAM).
+# lcm: true -> aplica o LCM-LoRA (latent-consistency/lcm-lora-sdv1-5), o que permite 4 a 8 steps.
+# loras[].format: "diffusers" (padrão, load_lora_weights) ou "peft" (adapter_config.json + adapter_model.safetensors).
+
+default: varo
+
+models:
+  varo:
+    # LoRA de sprites de RPG retrô (apache-2.0). Trigger: pixelart_style
+    base: stable-diffusion-v1-5/stable-diffusion-v1-5
+    trigger: "pixelart_style"
+    loras:
+      - repo: VaroDZAKY/Varo_pixel_Art
+        format: peft
+        scale: 1.0
+    lcm: true
+
+  sedatal:
+    # LoRA genérico de pixel art (creativeml-openrail-m), treinado no diffusiondb-pixelart.
+    base: stable-diffusion-v1-5/stable-diffusion-v1-5
+    trigger: "pixel art, 16 bit"
+    loras:
+      - repo: SedatAl/pixel-art-LoRa
+        weight_name: pytorch_lora_weights.safetensors
+        scale: 1.0
+    lcm: true
+
+  base:
+    # Só o SD 1.5 + LCM, sem LoRA de estilo (para comparação).
+    base: stable-diffusion-v1-5/stable-diffusion-v1-5
+    trigger: "pixel art"
+    loras: []
+    lcm: true

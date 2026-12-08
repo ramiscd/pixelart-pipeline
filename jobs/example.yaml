@@ -1,0 +1,30 @@
+# Lote de exemplo: um "style" comum + mesma paleta + seeds fixas = assets coerentes entre si.
+# Rodar: uv run pixelpipe batch jobs/example.yaml
+
+model: varo            # chave em config/models.yaml (omitir = padrão)
+style: "fantasy RPG, warm colors"
+palette: endesga32
+seed: 1234
+
+assets:
+  - preset: sprite
+    prompt: "knight with sword and shield"
+    n: 2
+  - preset: sprite
+    prompt: "green slime monster"
+  - preset: item
+    prompt: "red health potion bottle"
+  - preset: item
+    prompt: "iron sword"
+    size: 16x16
+  - preset: tile
+    prompt: "grass"
+  - preset: background
+    prompt: "forest with mountains at sunset"
+    style: "fantasy RPG, warm colors, dusk sky"
+
+  # Consistência via referência (img2img): use um sprite já aprovado como base
+  # - preset: sprite
+  #   prompt: "knight with axe"
+  #   ref: outputs/AAAA-MM-DD/.../final/00_seed1234.png
+  #   strength: 0.55

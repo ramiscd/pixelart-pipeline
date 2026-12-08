@@ -1,0 +1,61 @@
+# Presets de asset. Cada preset herda de "defaults"; opções da CLI sobrescrevem.
+#
+# width/height : resolução de geração (múltiplos de 8; SD 1.5 rende melhor perto de 512)
+# target       : tamanho final em pixels de arte [largura, altura]
+# template     : {prompt} é substituído pelo texto do usuário; o trigger do modelo vai na frente
+# remove_bg    : remove o fundo (rembg) e recorta o objeto
+# full_frame   : usa a imagem inteira (tiles/cenários) em vez de recortar o objeto
+# anchor       : center | bottom (personagens "pisam" na base do canvas)
+# tileable     : convoluções com padding circular -> textura sem costura
+# palette      : pico8 | sweetie16 | endesga32 | auto:N | caminho/arquivo.hex
+# method       : mode (nítido, padrão) | median (+ dither opcional)
+# erode        : px removidos da borda do alfa antes de reduzir (sprites/itens)
+
+defaults:
+  steps: 6
+  guidance: 1.0       # com LCM, 1.0 = sem negative prompt e 2x mais rápido; 1.5-2.0 usa o negative
+  seed: 42
+  palette: endesga32
+  method: mode
+  padding: 1
+  outline: false
+  negative: "blurry, realistic, 3d, gradient, smooth shading, watermark, text, multiple objects, cropped"
+
+presets:
+  sprite:
+    width: 512
+    height: 512
+    target: [32, 32]
+    template: "{prompt}, full body game character sprite, single character, centered, sharp pixel edges, flat colors, plain white background"
+    remove_bg: true
+    erode: 4           # px removidos da borda do alfa (tira a franja do fundo branco)
+    anchor: bottom
+
+  item:
+    width: 512
+    height: 512
+    target: [32, 32]
+    template: "{prompt}, game item icon, single object, centered, sharp pixel edges, flat colors, plain white background"
+    remove_bg: true
+    erode: 4
+    anchor: center
+
+  tile:
+    width: 512
+    height: 512
+    target: [32, 32]
+    template: "seamless {prompt} texture, top-down game tile, tileable, simple, large shapes, few details, flat colors, sharp pixel edges"
+    remove_bg: false
+    method: median     # mais calmo que "mode" em texturas
+    palette: "auto:8"
+    full_frame: true
+    tileable: true
+
+  background:
+    width: 768
+    height: 432
+    target: [192, 108]
+    template: "{prompt}, side-scrolling game background, landscape, flat colors, sharp pixel edges"
+    remove_bg: false
+    full_frame: true
+    palette: "auto:32"
